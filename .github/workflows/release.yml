@@ -1,8 +1,7 @@
 # Pushing a tag like v0.1.0-beta builds every download on GitHub's own machines, straight from
 # the tagged source, and attaches signed build provenance. Anyone can then check that a file came
 # from this repository and this workflow:  gh attestation verify <file> --repo <owner>/<repo>
-# The release is created as a draft so it can be reviewed first. Releases carry the two mod jars;
-# the launcher joins them once it's code-signed.
+# Releases carry the two mod jars and checksums; build provenance is attached when supported.
 name: Release
 
 on:
@@ -46,9 +45,16 @@ jobs:
         if: ${{ !github.event.repository.private }}
         with:
           subject-path: release/*
-      - name: Create draft release
+      - name: Create or update release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" release/* --generate-notes \
-            --title "Pawbis Client $GITHUB_REF_NAME"
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" release/* --clobber
+            gh release edit "$GITHUB_REF_NAME" \
+              --title "Pawbis Client $GITHUB_REF_NAME" \
+              --draft=false
+          else
+            gh release create "$GITHUB_REF_NAME" release/* --generate-notes \
+              --title "Pawbis Client $GITHUB_REF_NAME"
+          fi

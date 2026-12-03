@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "id": "coolclient",
+  "id": "pawbisclient",
   "version": "${version}",
-  "name": "Cool Client",
+  "name": "Pawbis Client",
   "description": "Open-source PvP client: shader-drawn UI, themes, skyboxes, 60+ legit modules and animated cosmetics.",
-  "authors": ["Cool Client Team"],
+  "authors": ["Pawbis Client Team"],
   "license": "GPL-3.0-only",
   "contact": {
-    "homepage": "https://github.com/XonistReal/coolclient",
-    "sources": "https://github.com/XonistReal/coolclient",
-    "issues": "https://github.com/XonistReal/coolclient/issues"
+    "homepage": "https://github.com/RealFoxNight/Pawbis_client",
+    "sources": "https://github.com/RealFoxNight/Pawbis_client",
+    "issues": "https://github.com/RealFoxNight/Pawbis_client/issues"
   },
-  "icon": "assets/coolclient/icon.png",
+  "icon": "assets/pawbisclient/icon.png",
   "environment": "client",
   "entrypoints": {
     "client": ["dev.coolclient.v1_21_4.CoolClientMod"]

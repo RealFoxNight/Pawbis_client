@@ -16,14 +16,14 @@ import dev.coolclient.core.util.Keys;
 import dev.coolclient.core.util.Time;
 
 /**
- * First-run screen: says plainly what Cool Client is and isn't, and asks before the online
+ * First-run screen: says plainly what Pawbis Client is and isn't, and asks before the online
  * cosmetics feature starts sending the player's name and UUID to the API server.
  */
 public final class WelcomeScreen extends UIScreen {
     private static final String[][] POINTS = {
             {"Legit only", "Visual and quality-of-life mods. No reach, aim assist, ESP or autoclickers."},
             {"Open source", "Every line of code is public, and releases are built from it in the open."},
-            {"Your account stays yours", "Your Microsoft password and tokens never reach Cool Client's servers."},
+            {"Your account stays yours", "Your Microsoft password and tokens never reach Pawbis Client's servers."},
     };
     private static final Icons.Icon[] ICONS = {Icons.Icon.CHECK, Icons.Icon.EYE, Icons.Icon.USER};
 
@@ -74,7 +74,7 @@ public final class WelcomeScreen extends UIScreen {
         Draw.panel(r, px, py, pw, ph, 12, open);
         Draw.roundedOutline(r, px, py, pw, ph, 12, 0.75f, Colors.fade(Theme.BORDER, open));
 
-        Fonts.title().draw(r, "Welcome to Cool Client", x, y, Colors.fade(Theme.TEXT, open), false);
+        Fonts.title().draw(r, "Welcome to Pawbis Client", x, y, Colors.fade(Theme.TEXT, open), false);
         Fonts.small().draw(r, "Here's what you're installing, in plain words.", x, y + 14, Colors.fade(Theme.TEXT_DIM, open), false);
         y += 28;
         FontRenderer body = Fonts.body(), small = Fonts.small();
@@ -89,7 +89,7 @@ public final class WelcomeScreen extends UIScreen {
         Draw.rect(r, x, y, pw - 32, 0.5f, Colors.fade(Theme.BORDER, open));
         body.draw(r, "Show players' cosmetics", x, y + 8, Colors.fade(Theme.TEXT, open), false);
         onlineToggle.render(r, mx, my);
-        String[] note = {"Sends your Minecraft name and UUID to the Cool Client server so",
+        String[] note = {"Sends your Minecraft name and UUID to the Pawbis Client server so",
                 "other players see your cosmetics and you see theirs. Nothing else.",
                 "You can change this any time under Settings."};
         for (int i = 0; i < note.length; i++) {

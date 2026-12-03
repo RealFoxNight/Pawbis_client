@@ -20,7 +20,7 @@ GPU shaders: anti-aliased SDF shapes, frosted glass and animated backgrounds.
 ## Install
 
 Download the jar for your Minecraft version from the
-[latest release](https://github.com/XonistReal/pawbisclient/releases/latest).
+[latest release](https://github.com/RealFoxNight/Pawbis_client).
 
 ### 1.21.4
 1. Install [Fabric Loader](https://fabricmc.net/use/) 0.16 or newer for 1.21.4.

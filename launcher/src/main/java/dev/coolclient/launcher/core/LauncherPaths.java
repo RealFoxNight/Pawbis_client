@@ -1,4 +1,4 @@
-package dev.coolclient.launcher.core;
+package dev.pawbisclient.launcher.core;
 
 import java.io.File;
 
@@ -11,8 +11,8 @@ public final class LauncherPaths {
     public static final File RUNTIMES = new File(BASE, "runtimes");
     public static final File MODS = new File(BASE, "mods");
     public static final File LOGS = new File(BASE, "logs");
-    /** Cool Client settings and cosmetics, shared by the launcher and every game version. */
-    public static final File CLIENT_DATA = new File(BASE, "coolclient");
+    /** Pawbis Client settings and cosmetics, shared by the launcher and every game version. */
+    public static final File CLIENT_DATA = new File(BASE, "pawbisclient");
     public static final File SETTINGS = new File(BASE, "launcher_settings.json");
     public static final File ACCOUNTS = new File(BASE, "launcher_accounts.json");
 
@@ -23,15 +23,15 @@ public final class LauncherPaths {
     public static File natives(String version) { return new File(new File(BASE, "natives"), version); }
 
     private static File baseDir() {
-        String override = System.getProperty("coolclient.launcher.home");
+        String override = System.getProperty("pawbisclient.launcher.home");
         if (override != null && !override.isEmpty()) return new File(override);
         String os = System.getProperty("os.name").toLowerCase();
         String home = System.getProperty("user.home");
         if (os.contains("win")) {
             String appData = System.getenv("APPDATA");
-            return new File(appData != null ? appData : home + "\\AppData\\Roaming", ".coolclient");
+            return new File(appData != null ? appData : home + "\\AppData\\Roaming", ".pawbisclient");
         }
-        if (os.contains("mac")) return new File(home, "Library/Application Support/coolclient");
-        return new File(home, ".coolclient");
+        if (os.contains("mac")) return new File(home, "Library/Application Support/pawbisclient");
+        return new File(home, ".pawbisclient");
     }
 }

@@ -316,7 +316,7 @@ public final class CosmeticsScreen extends UIScreen {
         } else if (locked) {
             note = how == dev.coolclient.core.cosmetic.Unlock.EXCLUSIVE ? "Given to the first players. Never sold."
                     : how == dev.coolclient.core.cosmetic.Unlock.MEDIA ? "For creators with the Media rank. Never sold."
-                    : how == dev.coolclient.core.cosmetic.Unlock.OWNER ? "Only the owner of Cool Client wears this."
+                    : how == dev.coolclient.core.cosmetic.Unlock.OWNER ? "Only the owner of Pawbis Client wears this."
                     : eq ? "Preview: only you can see it" : "Others see it once unlocked";
             buy = how.sold();
         }

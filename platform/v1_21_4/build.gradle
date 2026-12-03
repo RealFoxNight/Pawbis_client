@@ -2,7 +2,7 @@ plugins {
     id "net.fabricmc.fabric-loom-remap"
 }
 
-base { archivesName = "coolclient-1.21.4" }
+base { archivesName = "pawbis-client-1.21.4" }
 
 loom {
     runs {

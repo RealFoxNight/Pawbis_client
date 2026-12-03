@@ -28,7 +28,7 @@ import dev.coolclient.core.waypoint.WaypointManager;
  * {@code on*} methods below; everything else is version-independent.
  */
 public final class CoolClient {
-    public static final String NAME = "Cool Client";
+    public static final String NAME = "Pawbis Client";
     public static final String VERSION = "0.1.7-beta";
     // Set these two before a public release.
     /** Public source repository (shown on the welcome screen). */

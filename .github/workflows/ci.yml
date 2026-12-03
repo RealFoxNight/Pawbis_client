@@ -24,6 +24,16 @@ jobs:
       - name: API server tests
         run: node server/test.js
       - name: API server Docker image builds
-        run: docker build -t coolclient-api server
+        run: docker build -t pawbis-api server
       - name: Build client jars and launcher, run core tests
         run: ./gradlew build
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: pawbis-client-builds
+          path: |
+            platform/v1_8_9/build/libs/pawbis-client-*.jar
+            platform/v1_21_4/build/libs/pawbis-client-*.jar
+            launcher/build/libs/*.jar
+          if-no-files-found: error
+          retention-days: 14

@@ -1,19 +1,19 @@
-# Cool Client
+# Pawbis Client
 
 A Lunar-style PvP client for **Minecraft 1.8.9** (classic PvP) and **1.21.4** (crystal PvP),
 shipped as a single Fabric mod per version. It includes 60+ modules, a drag-and-drop HUD,
 animated cosmetics, a custom main menu, 10 themes and shader skyboxes. The whole UI is drawn with
 GPU shaders: anti-aliased SDF shapes, frosted glass and animated backgrounds.
 
-![Cool Client main menu](docs/screenshots/main-menu.png)
+![Pawbis Client main menu](docs/screenshots/main-menu.png)
 
 ## Is it safe?
 
 - **Every download is built by GitHub from this source**, not on anyone's PC, and comes with
   SHA-256 checksums and a signed provenance record you can check. See [SECURITY.md](SECURITY.md).
-- **Your password never touches Cool Client.** Microsoft sign-in happens on microsoft.com, and
-  Cool Client's server never receives your Microsoft or Minecraft token.
-- **No ads, no analytics, no hidden downloads.** The game only contacts the Cool Client server
+- **Your password never touches Pawbis Client.** Microsoft sign-in happens on microsoft.com, and
+  Pawbis Client's server never receives your Microsoft or Minecraft token.
+- **No ads, no analytics, no hidden downloads.** The game only contacts the Pawbis Client server
   if you turn on online cosmetics, and the welcome screen tells you exactly what that sends.
   See [PRIVACY.md](PRIVACY.md).
 - **No obfuscation.** The mod is plain Java; you (or any AI assistant) can read all of it here.
@@ -21,32 +21,32 @@ GPU shaders: anti-aliased SDF shapes, frosted glass and animated backgrounds.
 ## Install
 
 Download the jar for your Minecraft version from the
-[latest release](https://github.com/XonistReal/coolclient/releases/latest).
+[latest release](https://github.com/XonistReal/pawbisclient/releases/latest).
 
 ### 1.21.4
 1. Install [Fabric Loader](https://fabricmc.net/use/) 0.16 or newer for 1.21.4.
-2. Put `coolclient-1.21.4-0.1.0-beta.jar` in `.minecraft/mods`.
+2. Put `pawbisclient-1.21.4-0.1.0-beta.jar` in `.minecraft/mods`.
 3. Launch the Fabric 1.21.4 profile.
 
-Fabric API is **not** required (Cool Client works with or without it).
+Fabric API is **not** required (Pawbis Client works with or without it).
 
 ### 1.8.9
 1. Install [Legacy Fabric](https://legacyfabric.net/) Loader 0.16 or newer for 1.8.9.
-2. Put `coolclient-1.8.9-0.1.0-beta.jar` in the mods folder of that profile.
+2. Put `pawbisclient-1.8.9-0.1.0-beta.jar` in the mods folder of that profile.
 3. Launch the Legacy Fabric 1.8.9 profile.
 
-## Cool Client Launcher (coming soon)
+## Pawbis Client Launcher (coming soon)
 
 The launcher isn't in the releases yet: it ships once it's code-signed, so Windows doesn't warn
 about it. To try it now, build it from source (see [Building from source](#building-from-source)).
 
-1. Unzip `CoolClientLauncher-0.1.0-beta-windows.zip` anywhere and run **Cool Client.exe**.
+1. Unzip `CoolClientLauncher-0.1.0-beta-windows.zip` anywhere and run **Pawbis Client.exe**.
    Java is bundled, so nothing else needs installing.
 2. Click the account box (bottom left) and add an account.
 3. Pick **1.8.9** or **1.21.4** and press **PLAY**.
 
 The launcher downloads Minecraft, the right mod loader (Legacy Fabric for 1.8.9, Fabric for 1.21.4),
-Mojang's Java runtime and Cool Client by itself, and keeps everything in `%APPDATA%\.coolclient`.
+Mojang's Java runtime and Pawbis Client by itself, and keeps everything in `%APPDATA%\.pawbisclient`.
 Cosmetics and client settings are shared between both versions and the launcher's Cosmetics tab.
 
 **Accounts.** Offline names work in singleplayer and on offline-mode servers. Microsoft sign-in
@@ -61,7 +61,7 @@ Cosmetics and client settings are shared between both versions and the launcher'
 
 | Key | Action |
 |---|---|
-| **Right Shift** | Open Cool Client (HUD editor, mods, cosmetics, settings) |
+| **Right Shift** | Open Pawbis Client (HUD editor, mods, cosmetics, settings) |
 | **C** | Zoom (scroll while zooming to adjust) |
 | **Left Alt** | Freelook (disabled automatically on servers that disallow it) |
 | Sprint key | Toggles sprint when Toggle Sprint is on |
@@ -81,14 +81,14 @@ Hold Shift while dragging to turn off snapping.
   its Background, then **Blur Behind**.
 - **Skybox:** the Skybox module (Visual) replaces the overworld sky with Aurora Night, Deep Space,
   Nebula, Sunset, Synthwave, Cotton Candy, Blood Moon, Dynamic (follows the day cycle) or your own
-  image. For your own, put an equirectangular (2:1) PNG or JPG in `.minecraft/coolclient/skyboxes/`
+  image. For your own, put an equirectangular (2:1) PNG or JPG in `.minecraft/pawbisclient/skyboxes/`
   and set **Image File** to its name. **Match Fog** blends distant terrain into the new horizon.
 - If menus ever render wrongly on an old driver, turn off **Shader Rendering** under Settings (or
-  start the game with `-Dcoolclient.noshaders=true`) to fall back to the geometry renderer.
+  start the game with `-Dpawbisclient.noshaders=true`) to fall back to the geometry renderer.
 
 ## Where things are saved
 
-Everything lives in `.minecraft/coolclient/`:
+Everything lives in `.minecraft/pawbisclient/`:
 - `profiles/<name>.json` stores module settings (switch or create profiles under Settings).
 - `cosmetics.json` stores your equipped cosmetics.
 - `waypoints.json` stores your waypoints, per server.
@@ -109,7 +109,7 @@ automated screenshot tour, which saves screenshots to `run/<version>/screenshots
 
 - `-PwithFabricApi` (1.21.4 only) adds Fabric API to the dev run to check compatibility.
 - `./gradlew :launcher:run` starts the launcher from source, and `./gradlew :launcher:packageWindows`
-  builds `dist/CoolClientLauncher-<version>-windows.zip` ("Cool Client.exe" plus a bundled runtime).
+  builds `dist/CoolClientLauncher-<version>-windows.zip` ("Pawbis Client.exe" plus a bundled runtime).
   `-Pselftest=<dir>` screenshots every launcher view, and adding `-PselftestPlay=1.8.9` also presses
   Play and waits for the game's own self-test.
 - `./gradlew :platform:v1_21_4:prodClient -Pselftest` (or `v1_8_9`) runs the **release jar** on
@@ -119,7 +119,7 @@ automated screenshot tour, which saves screenshots to `run/<version>/screenshots
 ## Project layout
 
 - `core/`: version-independent Java 8 code (modules, HUD, menus, cosmetics, config). The GLSL for
-  the UI, backgrounds and skies is in `core/src/main/resources/assets/coolclient/shaders/`; each
+  the UI, backgrounds and skies is in `core/src/main/resources/assets/pawbisclient/shaders/`; each
   version only implements a small `Gpu` interface (compile a program, set uniforms, draw).
 - `platform/v1_8_9`, `platform/v1_21_4`: thin per-version layers (renderer + mixins).
 - `launcher/`: the launcher (Java + LWJGL/OpenGL). It draws its UI with the client's own toolkit
@@ -132,5 +132,5 @@ the cosmetics store works while the code stays open source.
 
 ## License
 
-Cool Client is free software under the [GNU GPL v3](LICENSE). The name and logo aren't covered by
+Pawbis Client is free software under the [GNU GPL v3](LICENSE). The name and logo aren't covered by
 the license; see [TRADEMARKS.md](TRADEMARKS.md).

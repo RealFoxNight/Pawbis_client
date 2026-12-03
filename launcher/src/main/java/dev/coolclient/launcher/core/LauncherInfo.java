@@ -4,7 +4,7 @@ import java.io.InputStream;
 import java.util.Properties;
 
 public final class LauncherInfo {
-    public static final String NAME = "Cool Client Launcher";
+    public static final String NAME = "Pawbis Client Launcher";
     public static final String VERSION = readVersion();
 
     private LauncherInfo() {}

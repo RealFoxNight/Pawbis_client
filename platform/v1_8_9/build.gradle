@@ -3,7 +3,7 @@ plugins {
     id "legacy-looming"
 }
 
-base { archivesName = "coolclient-1.8.9" }
+base { archivesName = "pawbis-client-1.8.9" }
 
 loom {
     runs {

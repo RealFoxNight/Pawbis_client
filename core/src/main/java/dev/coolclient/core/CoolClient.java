@@ -32,7 +32,7 @@ public final class CoolClient {
     public static final String VERSION = "0.1.7-beta";
     // Set these two before a public release.
     /** Public source repository (shown on the welcome screen). */
-    public static final String SOURCE_URL = "https://github.com/XonistReal/coolclient";
+    public static final String SOURCE_URL = "https://github.com/RealFoxNight/Pawbis_client";
     /** The official API server (cosmetics, entitlements). */
     public static final String DEFAULT_API_URL = "https://coolclient-api.coolclient-api.workers.dev";
     /** The placeholder 0.1.0 and 0.1.1 saved as the API server; such configs move to {@link #DEFAULT_API_URL}. */

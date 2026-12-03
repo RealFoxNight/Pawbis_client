@@ -1,4 +1,4 @@
-package dev.pawbisclient.launcher.core;
+package dev.coolclient.launcher.core;
 
 import java.io.File;
 

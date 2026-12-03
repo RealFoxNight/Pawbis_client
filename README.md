@@ -5,7 +5,6 @@ shipped as a single Fabric mod per version. It includes 60+ modules, a drag-and-
 animated cosmetics, a custom main menu, 10 themes and shader skyboxes. The whole UI is drawn with
 GPU shaders: anti-aliased SDF shapes, frosted glass and animated backgrounds.
 
-![Pawbis Client main menu](docs/screenshots/main-menu.png)
 
 ## Is it safe?
 

@@ -36,9 +36,10 @@ jobs:
         run: ./gradlew build
       - name: Collect release files and checksums
         run: |
+          rm -rf release
           mkdir release
-          cp platform/v1_8_9/build/libs/coolclient-1.8.9-*.jar release/
-          cp platform/v1_21_4/build/libs/coolclient-1.21.4-*.jar release/
+          cp platform/v1_8_9/build/libs/pawbis-client-1.8.9-*.jar release/
+          cp platform/v1_21_4/build/libs/pawbis-client-1.21.4-*.jar release/
           cd release && sha256sum * > SHA256SUMS.txt && cat SHA256SUMS.txt
       # Provenance attestations need a public repository (or GitHub Enterprise).
       - uses: actions/attest-build-provenance@v2
@@ -49,5 +50,5 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" release/* --draft --generate-notes \
+          gh release create "$GITHUB_REF_NAME" release/* --generate-notes \
             --title "Pawbis Client $GITHUB_REF_NAME"

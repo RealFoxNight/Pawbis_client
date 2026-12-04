@@ -29,7 +29,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Cool Client's title screen, in one of two layouts (Client settings, "Main Menu Layout"):
+ * Pawbis Client's title screen, in one of two layouts (Client settings, "Main Menu Layout"):
  * Centered (logo and buttons in the middle) or Showcase (buttons on the left, the background's
  * name at the bottom and the current cosmetic drop in a spotlight on the right).
  */
@@ -164,7 +164,7 @@ public final class MainMenuScreen extends UIScreen {
 
     private void drawCenteredLogo(GuiRenderer r, float t, float open) {
         FontRenderer huge = Fonts.huge();
-        String logo = "COOL";
+        String logo = "PAWBIS";
         float spacing = 3f;
         float lw = logoWidth(huge, logo, spacing);
         float lx = (width - lw) / 2f, ly = height * 0.24f - (1f - open) * 10f;
@@ -199,8 +199,8 @@ public final class MainMenuScreen extends UIScreen {
 
         FontRenderer huge = Fonts.huge();
         float x = left(), ly = logoY() - (1f - open) * 10f;
-        drawLogo(r, huge, "COOL", x, ly, 3f, t, open);
-        float lw = logoWidth(huge, "COOL", 3f);
+        drawLogo(r, huge, "PAWBIS", x, ly, 3f, t, open);
+        float lw = logoWidth(huge, "PAWBIS", 3f);
         FontRenderer body = Fonts.body();
         String sub = "C L I E N T";
         float subY = ly + huge.height() + 3;

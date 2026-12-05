@@ -174,7 +174,7 @@ public final class Renderer26 implements GuiRenderer {
     @SuppressWarnings("unchecked")
     public void effectIcon(EffectInfo effect, float x, float y, float size) {
         if (!(effect.handle instanceof Holder<?> holder)) return;
-        TextureAtlasSprite sprite = Hud.getMobEffectSprite((Holder<MobEffect>) holder);
+        Identifier sprite = Hud.getMobEffectSprite((Holder<MobEffect>) holder);
         if (sprite == null) return;
         g.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, (int) x, (int) y, (int) size, (int) size);
     }

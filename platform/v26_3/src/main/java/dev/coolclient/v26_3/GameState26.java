@@ -9,6 +9,7 @@ import dev.coolclient.core.api.LivingInfo;
 import dev.coolclient.core.api.WorldEntity;
 import net.minecraft.client.CameraType;
 import net.minecraft.client.KeyMapping;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.multiplayer.PlayerInfo;
@@ -61,7 +62,7 @@ final class GameState26 implements GameState {
     }
 
     @Override public String serverAddress() {
-        return mc().getCurrentServer() == null || mc().isSingleplayer() ? null : mc().getCurrentServer().ip;
+        return mc().getCurrentServer() == null ? null : mc().getCurrentServer().ip;
     }
 
     @Override public String selfName() { return mc().getUser().getName(); }
@@ -74,7 +75,7 @@ final class GameState26 implements GameState {
 
     @Override public String biome() {
         String path = player().level().getBiome(player().blockPosition()).unwrapKey()
-                .map(k -> k.location().getPath()).orElse("unknown");
+                .map(k -> k.identifier().getPath()).orElse("unknown");
         StringBuilder sb = new StringBuilder();
         for (String part : path.split("_")) {
             if (part.isEmpty()) continue;
@@ -85,17 +86,17 @@ final class GameState26 implements GameState {
     }
 
     @Override public String dimension() {
-        return player() == null ? "overworld" : player().level().dimension().location().getPath();
+        return player() == null ? "overworld" : player().level().dimension().identifier().getPath();
     }
 
-    @Override public long worldTime() { return mc().level == null ? 0 : mc().level.getDayTime(); }
+    @Override public long worldTime() { return mc().level == null ? 0 : mc().level.getDefaultClockTime(); }
     @Override public float health() { return player() == null ? 0 : player().getHealth(); }
     @Override public float maxHealth() { return player() == null ? 0 : player().getMaxHealth(); }
     @Override public int food() { return player() == null ? 0 : player().getFoodData().getFoodLevel(); }
     @Override public float saturation() { return player() == null ? 0 : player().getFoodData().getSaturationLevel(); }
 
     @Override public ItemRef armor(int slot) {
-        return player() == null ? ItemRef.EMPTY : ItemRef26.of(player().getInventory().armor.get(slot));
+        return player() == null ? ItemRef.EMPTY : ItemRef26.of(player().getItemBySlot(new EquipmentSlot[]{EquipmentSlot.FEET, EquipmentSlot.LEGS, EquipmentSlot.CHEST, EquipmentSlot.HEAD}[Math.max(0, Math.min(3, slot))]));
     }
     @Override public ItemRef mainHand() { return player() == null ? ItemRef.EMPTY : ItemRef26.of(player().getMainHandItem()); }
     @Override public ItemRef offHand() { return player() == null ? ItemRef.EMPTY : ItemRef26.of(player().getOffhandItem()); }
@@ -108,8 +109,8 @@ final class GameState26 implements GameState {
             if (it != null) items.add(it);
         }
         int total = 0;
-        for (ItemStack s : player().getInventory().items) if (!s.isEmpty() && items.contains(s.getItem())) total += s.getCount();
-        for (ItemStack s : player().getInventory().offhand) if (!s.isEmpty() && items.contains(s.getItem())) total += s.getCount();
+        for (ItemStack s : player().getInventory().getNonEquipmentItems()) if (!s.isEmpty() && items.contains(s.getItem())) total += s.getCount();
+        for (ItemStack s : java.util.List.of(player().getOffhandItem())) if (!s.isEmpty() && items.contains(s.getItem())) total += s.getCount();
         return total;
     }
 
@@ -128,7 +129,7 @@ final class GameState26 implements GameState {
         List<EffectInfo> out = new ArrayList<EffectInfo>();
         for (MobEffectInstance inst : player().getActiveEffects()) {
             if (!inst.isVisible()) continue;
-            String id = inst.getEffect().unwrapKey().map(k -> k.location().toString()).orElse("unknown");
+            String id = inst.getEffect().unwrapKey().map(k -> k.identifier().toString()).orElse("unknown");
             out.add(new EffectInfo(id, inst.getEffect().value().getDisplayName().getString(), inst.getAmplifier(),
                     inst.isInfiniteDuration() ? -1 : inst.getDuration(), inst.getEffect().value().isBeneficial(), inst.getEffect()));
         }
@@ -153,8 +154,8 @@ final class GameState26 implements GameState {
     @Override public boolean sprinting() { return player() != null && player().isSprinting(); }
     @Override public boolean sneaking() { return player() != null && player().isShiftKeyDown(); }
     @Override public boolean thirdPerson() { return !mc().options.getCameraType().isFirstPerson(); }
-    @Override public boolean hudHidden() { return mc().options.hideGui; }
-    @Override public void setHudHidden(boolean hidden) { mc().options.hideGui = hidden; }
+    @Override public boolean hudHidden() { return mc().gui.hud.isHidden(); }
+    @Override public void setHudHidden(boolean hidden) { if (mc().gui.hud.isHidden() != hidden) mc().gui.hud.toggle(); }
     @Override public boolean debugOpen() { return mc().getDebugOverlay().showDebugScreen(); }
 
     private static KeyMapping binding(String name) {
@@ -172,10 +173,20 @@ final class GameState26 implements GameState {
         };
     }
 
+    private static InputConstants.Key keyOf(KeyMapping mapping) {
+        try {
+            java.lang.reflect.Field f = KeyMapping.class.getDeclaredField("key");
+            f.setAccessible(true);
+            return (InputConstants.Key) f.get(mapping);
+        } catch (ReflectiveOperationException e) {
+            return InputConstants.UNKNOWN;
+        }
+    }
+
     @Override public int bindingKey(String name) {
         KeyMapping k = binding(name);
         if (k == null || k.isUnbound()) return Keys.NONE;
-        InputConstants.Key key = k.getKey();
+        InputConstants.Key key = keyOf(k);
         if (key.getType() == InputConstants.Type.MOUSE) return Keys.mouse(key.getValue());
         return key.getValue();
     }
@@ -243,7 +254,7 @@ final class GameState26 implements GameState {
     @Override public List<ItemRef> inventory() {
         if (player() == null) return Collections.emptyList();
         List<ItemRef> out = new ArrayList<ItemRef>();
-        for (ItemStack s : player().getInventory().items) if (!s.isEmpty()) out.add(ItemRef26.of(s));
+        for (ItemStack s : player().getInventory().getNonEquipmentItems()) if (!s.isEmpty()) out.add(ItemRef26.of(s));
         for (ItemStack s : player().getInventory().offhand) if (!s.isEmpty()) out.add(ItemRef26.of(s));
         return out;
     }

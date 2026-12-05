@@ -135,17 +135,17 @@ public final class Renderer26 implements GuiRenderer {
 
         // The core UI emits textured quads. Convert the four corners to a
         // normalized blit; this also works with atlas-backed cosmetic textures.
-        V a = texturedVertices.get(0), b = texturedVertices.get(1);
-        V c = texturedVertices.get(2), d = texturedVertices.get(3);
+        TV a = texturedVertices.get(0), b = texturedVertices.get(1);
+        TV c = texturedVertices.get(2), d = texturedVertices.get(3);
         float minX = Math.min(Math.min(a.x, b.x), Math.min(c.x, d.x));
         float minY = Math.min(Math.min(a.y, b.y), Math.min(c.y, d.y));
         float maxX = Math.max(Math.max(a.x, b.x), Math.max(c.x, d.x));
         float maxY = Math.max(Math.max(a.y, b.y), Math.max(c.y, d.y));
 
-        // Recovering UVs from the packed value is intentionally avoided here:
-        // textured quads are routed through a small direct path in drawTextureQuad.
-        // If a non-axis-aligned quad reaches this compatibility layer, it is
-        // safely skipped rather than issuing an invalid GPU draw.
+        float u0 = Math.min(Math.min(a.u, b.u), Math.min(c.u, d.u));
+        float u1 = Math.max(Math.max(a.u, b.u), Math.max(c.u, d.u));
+        float v0 = Math.min(Math.min(a.v, b.v), Math.min(c.v, d.v));
+        float v1 = Math.max(Math.max(a.v, b.v), Math.max(c.v, d.v));
         int handle = currentTexture;
         if (handle > 0) {
             var id = textures.location(handle);
@@ -176,9 +176,7 @@ public final class Renderer26 implements GuiRenderer {
         if (!(effect.handle instanceof Holder<?> holder)) return;
         TextureAtlasSprite sprite = Hud.getMobEffectSprite((Holder<MobEffect>) holder);
         if (sprite == null) return;
-        g.blit(sprite.atlasLocation(), (int) x, (int) y,
-                (int) (x + size), (int) (y + size),
-                sprite.getU0(), sprite.getU1(), sprite.getV0(), sprite.getV1());
+        g.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, (int) x, (int) y, (int) size, (int) size);
     }
 
     @Override public void vanillaText(String text, float x, float y, int argb, boolean shadow) {

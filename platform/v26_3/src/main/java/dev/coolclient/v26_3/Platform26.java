@@ -1,5 +1,6 @@
 package dev.coolclient.v26_3;
 
+import com.mojang.authlib.exceptions.AuthenticationException;
 import com.mojang.blaze3d.Blaze3D;
 import dev.coolclient.core.api.Feature;
 import dev.coolclient.core.api.GameState;
@@ -8,8 +9,10 @@ import dev.coolclient.core.api.Platform;
 import dev.coolclient.core.api.Textures;
 import dev.coolclient.core.api.VanillaScreen;
 import dev.coolclient.core.gui.UIScreen;
+import dev.coolclient.core.util.Log;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.User;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.multiplayer.JoinMultiplayerScreen;
 import net.minecraft.client.gui.screens.options.LanguageSelectScreen;
@@ -91,7 +94,19 @@ public final class Platform26 implements Platform {
         mc().gui.hud.getChat().addClientSystemMessage(Component.literal(message));
     }
 
-    @Override public boolean joinSession(String serverId) { return false; }
+    @Override
+    public boolean joinSession(String serverId) {
+        User user = mc().getUser();
+        String token = user.getAccessToken();
+        if (token == null || token.length() < 20) return false;
+        try {
+            mc().getMinecraftSessionService().joinServer(user.getProfileId(), token, serverId);
+            return true;
+        } catch (AuthenticationException e) {
+            Log.warn("Mojang session join failed: " + e.getMessage());
+            return false;
+        }
+    }
 
     @Override public void playClickSound() {
         mc().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
@@ -121,7 +136,7 @@ public final class Platform26 implements Platform {
         net.minecraft.client.multiplayer.ServerData d = lastServer;
         if (d == null) return;
         Screen parent = new JoinMultiplayerScreen(new net.minecraft.client.gui.screens.TitleScreen());
-        net.minecraft.client.gui.screens.ConnectScreen.startConnecting(parent, mc(),
+        net.minecraft.client.multiplayer.ConnectScreen.startConnecting(parent, mc(),
                 net.minecraft.client.multiplayer.resolver.ServerAddress.parseString(d.ip), d, false, null);
     }
 }

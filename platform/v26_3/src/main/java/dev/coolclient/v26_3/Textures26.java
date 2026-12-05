@@ -4,16 +4,16 @@ import com.mojang.blaze3d.platform.NativeImage;
 import dev.coolclient.core.api.Textures;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.texture.DynamicTexture;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 import java.util.HashMap;
 import java.util.Map;
 
-/** Dynamic textures registered with the TextureManager (capes, fonts, cosmetics). */
+/** Dynamic textures registered with the 26.3 TextureManager. */
 public final class Textures26 implements Textures {
     private static final class Tex {
         DynamicTexture texture;
-        ResourceLocation id;
+        Identifier id;
         int width, height;
     }
 
@@ -36,15 +36,15 @@ public final class Textures26 implements Textures {
     public int create(String name, int width, int height, int[] argb, boolean linear) {
         NativeImage img = new NativeImage(width, height, false);
         fill(img, width, height, argb);
-        DynamicTexture t = new DynamicTexture(img);
-        t.setFilter(linear, false);
         int handle = next++;
+        DynamicTexture texture = new DynamicTexture(() -> "pawbisclient_dynamic_" + handle, img);
+        texture.setFilter(linear, false);
         Tex tex = new Tex();
-        tex.texture = t;
+        tex.texture = texture;
         tex.width = width;
         tex.height = height;
-        tex.id = ResourceLocation.fromNamespaceAndPath("coolclient", "dynamic/" + handle);
-        Minecraft.getInstance().getTextureManager().register(tex.id, t);
+        tex.id = Identifier.fromNamespaceAndPath("coolclient", "dynamic/" + handle);
+        Minecraft.getInstance().getTextureManager().register(tex.id, texture);
         textures.put(handle, tex);
         return handle;
     }
@@ -60,16 +60,24 @@ public final class Textures26 implements Textures {
     @Override
     public void delete(int handle) {
         Tex t = textures.remove(handle);
-        if (t != null) Minecraft.getInstance().getTextureManager().release(t.id);
+        if (t != null) {
+            t.texture.close();
+            Minecraft.getInstance().getTextureManager().release(t.id);
+        }
     }
 
-    public int glId(int handle) {
-        Tex t = textures.get(handle);
-        return t == null ? 0 : t.texture.getId();
-    }
-
-    public ResourceLocation location(int handle) {
+    public Identifier location(int handle) {
         Tex t = textures.get(handle);
         return t == null ? null : t.id;
+    }
+
+    public int width(int handle) {
+        Tex t = textures.get(handle);
+        return t == null ? 0 : t.width;
+    }
+
+    public int height(int handle) {
+        Tex t = textures.get(handle);
+        return t == null ? 0 : t.height;
     }
 }

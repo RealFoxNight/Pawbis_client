@@ -5,6 +5,7 @@ import dev.coolclient.core.api.GuiRenderer;
 import dev.coolclient.core.api.ItemRef;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.Hud;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.Holder;
@@ -27,14 +28,14 @@ public final class Renderer26 implements GuiRenderer {
     private final Textures26 textures;
     private GuiGraphicsExtractor g;
 
-    private static final class V {
+    private static final class TV { final float x,y,u,v; TV(float x,float y,float u,float v){this.x=x;this.y=y;this.u=u;this.v=v;} }\n\n    private static final class V {
         final float x, y;
         final int color;
         V(float x, float y, int color) { this.x = x; this.y = y; this.color = color; }
     }
 
     private final List<V> triangleVertices = new ArrayList<V>();
-    private final List<V> texturedVertices = new ArrayList<V>();
+    private final List<TV> texturedVertices = new ArrayList<TV>();
 
     Renderer26(Textures26 textures) {
         this.textures = textures;
@@ -101,7 +102,7 @@ public final class Renderer26 implements GuiRenderer {
         float wa = ((b.y - c.y) * (x - c.x) + (c.x - b.x) * (y - c.y)) / det;
         float wb = ((c.y - a.y) * (x - c.x) + (a.x - c.x) * (y - c.y)) / det;
         float wc = 1f - wa - wb;
-        return lerpColor(lerpColor(a.color, b.color, wb / Math.max(0.0001f, wa + wb)), wc);
+        int ab = lerpColor(a.color, b.color, wb / Math.max(0.0001f, wa + wb));\n        return lerpColor(ab, c.color, wc);
     }
 
     private static int lerpColor(int a, int b, float t) {
@@ -114,12 +115,11 @@ public final class Renderer26 implements GuiRenderer {
                 | (int)(ab + (bb - ab) * t);
     }
 
-    @Override public void beginTextured(int texture, boolean linear) { texturedVertices.clear(); }
+    @Override public void beginTextured(int texture, boolean linear) { texturedVertices.clear(); currentTexture = texture; }
 
     @Override
     public void vertexUV(float x, float y, float u, float v, int argb) {
-        texturedVertices.add(new V(x, y, Float.floatToRawIntBits(u) ^ Float.floatToRawIntBits(v) ^ argb));
-        // Store UV/color separately in the high-level array below.
+        texturedVertices.add(new TV(x, y, u, v));
         if (texturedVertices.size() > 4) texturedVertices.remove(0);
     }
 
@@ -149,7 +149,7 @@ public final class Renderer26 implements GuiRenderer {
             if (id != null) {
                 g.blit(RenderPipelines.GUI_TEXTURED, id,
                         (int) minX, (int) minY,
-                        0f, 0f,
+                        u0, v0,
                         Math.max(1, (int) (maxX - minX)),
                         Math.max(1, (int) (maxY - minY)),
                         Math.max(1, textures.width(handle)),
@@ -171,7 +171,7 @@ public final class Renderer26 implements GuiRenderer {
     @SuppressWarnings("unchecked")
     public void effectIcon(EffectInfo effect, float x, float y, float size) {
         if (!(effect.handle instanceof Holder<?> holder)) return;
-        TextureAtlasSprite sprite = Minecraft.getInstance().getMobEffectTextures().get((Holder<MobEffect>) holder);
+        TextureAtlasSprite sprite = Hud.getMobEffectSprite((Holder<MobEffect>) holder);
         if (sprite == null) return;
         g.blit(sprite.atlasLocation(), (int) x, (int) y,
                 (int) (x + size), (int) (y + size),

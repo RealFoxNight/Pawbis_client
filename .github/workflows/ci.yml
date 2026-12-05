@@ -14,9 +14,19 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
+        id: java21
         with:
           distribution: temurin
           java-version: "21"
+      - name: Save Java 21 path
+        run: echo "JAVA_HOME_21=$JAVA_HOME" >> "$GITHUB_ENV"
+      - uses: actions/setup-java@v4
+        id: java25
+        with:
+          distribution: temurin
+          java-version: "25"
+      - name: Save Java 25 path
+        run: echo "JAVA_HOME_25=$JAVA_HOME" >> "$GITHUB_ENV"
       - uses: gradle/actions/setup-gradle@v4
       - uses: actions/setup-node@v4
         with:
@@ -25,8 +35,16 @@ jobs:
         run: node server/test.js
       - name: API server Docker image builds
         run: docker build -t pawbis-api server
-      - name: Build client jars and launcher, run core tests
-        run: ./gradlew build
+      - name: Build legacy and 1.21.4 clients, launcher, and core tests
+        run: |
+          export JAVA_HOME="$JAVA_HOME_21"
+          export PATH="$JAVA_HOME/bin:$PATH"
+          ./gradlew build -x :platform:v26_3:build
+      - name: Build Minecraft 26.3 client
+        run: |
+          export JAVA_HOME="$JAVA_HOME_25"
+          export PATH="$JAVA_HOME/bin:$PATH"
+          ./gradlew :platform:v26_3:build
       - name: Upload build artifacts
         uses: actions/upload-artifact@v4
         with:
@@ -34,6 +52,7 @@ jobs:
           path: |
             platform/v1_8_9/build/libs/pawbis-client-*.jar
             platform/v1_21_4/build/libs/pawbis-client-*.jar
+            platform/v26_3/build/libs/pawbis-client-26.3-*.jar
             launcher/build/libs/*.jar
           if-no-files-found: error
           retention-days: 14

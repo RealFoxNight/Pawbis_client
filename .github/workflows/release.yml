@@ -1,7 +1,7 @@
 # Pushing a tag like v0.1.0-beta builds every download on GitHub's own machines, straight from
 # the tagged source, and attaches signed build provenance. Anyone can then check that a file came
 # from this repository and this workflow:  gh attestation verify <file> --repo <owner>/<repo>
-# Releases carry the two mod jars and checksums; build provenance is attached when supported.
+# Releases carry all supported mod jars and checksums; build provenance is attached when supported.
 name: Release
 
 on:
@@ -25,22 +25,38 @@ jobs:
         with:
           distribution: temurin
           java-version: "21"
+      - name: Save Java 21 path
+        run: echo "JAVA_HOME_21=$JAVA_HOME" >> "$GITHUB_ENV"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "25"
+      - name: Save Java 25 path
+        run: echo "JAVA_HOME_25=$JAVA_HOME" >> "$GITHUB_ENV"
       - uses: gradle/actions/setup-gradle@v4
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
       - name: API server tests
         run: node server/test.js
-      - name: Build and test everything
-        run: ./gradlew build
+      - name: Build legacy and 1.21.4 clients
+        run: |
+          export JAVA_HOME="$JAVA_HOME_21"
+          export PATH="$JAVA_HOME/bin:$PATH"
+          ./gradlew build -x :platform:v26_3:build
+      - name: Build Minecraft 26.3 client
+        run: |
+          export JAVA_HOME="$JAVA_HOME_25"
+          export PATH="$JAVA_HOME/bin:$PATH"
+          ./gradlew :platform:v26_3:build
       - name: Collect release files and checksums
         run: |
           rm -rf release
           mkdir release
           cp platform/v1_8_9/build/libs/pawbis-client-1.8.9-*.jar release/
           cp platform/v1_21_4/build/libs/pawbis-client-1.21.4-*.jar release/
+          cp platform/v26_3/build/libs/pawbis-client-26.3-*.jar release/
           cd release && sha256sum * > SHA256SUMS.txt && cat SHA256SUMS.txt
-      # Provenance attestations need a public repository (or GitHub Enterprise).
       - uses: actions/attest-build-provenance@v2
         if: ${{ !github.event.repository.private }}
         with:

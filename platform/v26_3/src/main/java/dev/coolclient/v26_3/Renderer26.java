@@ -28,7 +28,9 @@ public final class Renderer26 implements GuiRenderer {
     private final Textures26 textures;
     private GuiGraphicsExtractor g;
 
-    private static final class TV { final float x,y,u,v; TV(float x,float y,float u,float v){this.x=x;this.y=y;this.u=u;this.v=v;} }\n\n    private static final class V {
+    private static final class TV { final float x,y,u,v; TV(float x,float y,float u,float v){this.x=x;this.y=y;this.u=u;this.v=v;} }
+
+    private static final class V {
         final float x, y;
         final int color;
         V(float x, float y, int color) { this.x = x; this.y = y; this.color = color; }
@@ -102,7 +104,8 @@ public final class Renderer26 implements GuiRenderer {
         float wa = ((b.y - c.y) * (x - c.x) + (c.x - b.x) * (y - c.y)) / det;
         float wb = ((c.y - a.y) * (x - c.x) + (a.x - c.x) * (y - c.y)) / det;
         float wc = 1f - wa - wb;
-        int ab = lerpColor(a.color, b.color, wb / Math.max(0.0001f, wa + wb));\n        return lerpColor(ab, c.color, wc);
+        int ab = lerpColor(a.color, b.color, wb / Math.max(0.0001f, wa + wb));
+        return lerpColor(ab, c.color, wc);
     }
 
     private static int lerpColor(int a, int b, float t) {

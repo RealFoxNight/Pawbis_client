@@ -81,7 +81,7 @@ public final class Platform26 implements Platform {
     @Override public String clipboard() { return mc().keyboardHandler.getClipboard(); }
     @Override public void setClipboard(String text) { mc().keyboardHandler.setClipboard(text); }
     @Override public void openUrl(String url) { Blaze3D.openUri(java.net.URI.create(url)); }
-    @Override public void openFolder(File folder) { java.awt.Desktop.getDesktop().open(folder); }
+    @Override public void openFolder(File folder) { try { java.awt.Desktop.getDesktop().open(folder); } catch (java.io.IOException ignored) {} }
 
     @Override
     public void sendChat(String message) {

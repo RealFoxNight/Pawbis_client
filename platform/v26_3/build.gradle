@@ -2,6 +2,9 @@ plugins {
     id "net.fabricmc.fabric-loom" version "${loom_version_26_3}"
 }
 
+group = "dev.coolclient"
+version = "0.1.7-beta"
+
 base { archivesName = "pawbis-client-26.3" }
 
 loom {
@@ -26,12 +29,12 @@ loom {
 }
 
 dependencies {
-    minecraft "com.mojang:minecraft:${rootProject.minecraft_version_26_3}"
-    implementation "net.fabricmc:fabric-loader:${rootProject.loader_version_26_3}"
+    minecraft "com.mojang:minecraft:${minecraft_version_26_3}"
+    implementation "net.fabricmc:fabric-loader:${loader_version_26_3}"
 }
 
-sourceSets.main.java.srcDir(rootProject.coreSrc)
-sourceSets.main.resources.srcDir(rootProject.coreRes)
+sourceSets.main.java.srcDir(file("../../core/src/main/java"))
+sourceSets.main.resources.srcDir(file("../../core/src/main/resources"))
 
 processResources {
     inputs.property "version", project.version

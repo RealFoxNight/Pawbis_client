@@ -1,6 +1,5 @@
 package dev.coolclient.v26_3;
 
-import com.mojang.authlib.exceptions.AuthenticationException;
 import com.mojang.blaze3d.Blaze3D;
 import dev.coolclient.core.api.Feature;
 import dev.coolclient.core.api.GameState;
@@ -109,9 +108,6 @@ public final class Platform26 implements Platform {
             sessionService.getClass().getMethod("joinServer", java.util.UUID.class, String.class, String.class)
                     .invoke(sessionService, user.getProfileId(), token, serverId);
             return true;
-        } catch (AuthenticationException e) {
-            Log.warn("Mojang session join failed: " + e.getMessage());
-            return false;
         } catch (java.lang.reflect.InvocationTargetException e) {
             Throwable cause = e.getCause();
             if (cause instanceof AuthenticationException auth) {

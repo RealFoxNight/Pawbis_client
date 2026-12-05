@@ -12,6 +12,8 @@ import net.minecraft.core.Holder;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.item.ItemStack;
+import org.joml.Quaternionf;
+import org.joml.Vector3f;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -189,17 +191,45 @@ public final class Renderer26 implements GuiRenderer {
     @Override public int vanillaFontHeight() { return Minecraft.getInstance().font.lineHeight; }
 
     @Override public void playerPreview(float x, float y, float size, float yaw, float pitch) {
-        // Entity preview rendering now uses the deferred feature-render pipeline.
-        // The full model adapter is kept isolated in ModelRenderer26; until that
-        // renderer is ported, leaving the preview empty is safer than touching
-        // Minecraft's live entity state during extraction.
+        if (g == null) return;
+        var levelState = Minecraft.getInstance().gameRenderer.gameRenderState().levelRenderState;
+        var playerState = levelState.playerRenderState;
+        var avatar = playerState.avatarRenderState;
+        if (!playerState.hasPlayer || avatar == null) return;
+
+        float cx = x;
+        float cy = y;
+        float half = size * 0.5f;
+        Vector3f translation = new Vector3f(0.0F, 0.0F, 0.0F);
+        Quaternionf rotation = new Quaternionf()
+                .rotateY((float) Math.toRadians(180.0F - yaw))
+                .rotateX((float) Math.toRadians(pitch));
+
+        // GuiEntityRenderState resolves through the normal AvatarRenderer. This means
+        // the same deferred layer chain used in-world is used in the cosmetics locker,
+        // including CosmeticsLayer26 and vanilla cape/elytra layers.
+        g.entity(
+                avatar,
+                Math.max(1.0F, size * 1.15F),
+                translation,
+                rotation,
+                null,
+                Math.round(cx - half),
+                Math.round(cy - size),
+                Math.round(cx + half),
+                Math.round(cy + 4.0F)
+        );
     }
 
     @Override
     public void drawModel(float x, float y, float scale, float yaw, float pitch,
                           java.util.function.Consumer<dev.coolclient.core.api.ModelRenderer> draw) {
-        // 26.3 model rendering is submit-node based. ModelRenderer26 is retained
-        // for the gameplay/world port; UI extraction must not call legacy buffers.
+        // The title-screen mannequin is still implemented by the core PlayerFigure
+        // path; arbitrary custom geometry is submitted through ModelRenderer26 when
+        // a real entity layer is active.
+        if (g == null || draw == null) return;
+        // Do not execute legacy immediate-mode model drawing against the GUI extractor.
+        // CosmeticsScreen uses playerPreview whenever a world/player render state exists.
     }
 
     @Override public void push() { g.pose().pushMatrix(); }

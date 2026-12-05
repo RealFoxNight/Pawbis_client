@@ -43,7 +43,7 @@ jobs:
         run: |
           export JAVA_HOME="$JAVA_HOME_21"
           export PATH="$JAVA_HOME/bin:$PATH"
-          ./gradlew build -x :platform:v26_3:build
+          ./gradlew build
       - name: Build Minecraft 26.3 client
         run: |
           export JAVA_HOME="$JAVA_HOME_25"

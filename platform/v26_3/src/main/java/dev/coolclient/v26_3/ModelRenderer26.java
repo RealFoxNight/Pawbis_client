@@ -49,7 +49,7 @@ final class ModelRenderer26 implements ModelRenderer {
 
     @Override
     public void rotate(float degrees, float x, float y, float z) {
-        poseStack.mulPose(new Quaternionf().rotationAxis((float)Math.toRadians(degrees), x, y, z));
+        poseStack.rotate(new Quaternionf().rotationAxis((float)Math.toRadians(degrees), x, y, z));
     }
 
     @Override public void scale(float x, float y, float z) { poseStack.scale(x, y, z); }

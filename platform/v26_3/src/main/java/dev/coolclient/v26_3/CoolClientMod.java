@@ -4,19 +4,16 @@ import dev.coolclient.core.CoolClient;
 import dev.coolclient.core.util.Log;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
-import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
-import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
-import net.minecraft.resources.Identifier;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
+import net.fabricmc.fabric.api.client.rendering.v1.LivingEntityRenderLayerRegistrationCallback;
+import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
+import net.minecraft.client.renderer.entity.player.AvatarRenderer;
+import net.minecraft.resources.Identifier;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-/**
- * Fabric 26.3 entrypoint. The old mixin-heavy hook layer is deliberately not
- * loaded here: 26.3 changed the GUI/input/rendering architecture and the
- * version-neutral client is now driven by Fabric lifecycle events plus the
- * dedicated screen adapter.
- */
+/** Fabric 26.3 entrypoint and renderer/event registration. */
 public final class CoolClientMod implements ClientModInitializer {
     private static final Logger LOGGER = LoggerFactory.getLogger("Pawbis Client");
 
@@ -33,13 +30,27 @@ public final class CoolClientMod implements ClientModInitializer {
 
         CoolClient.init(new Platform26());
 
-        HudElementRegistry.addLast(Identifier.fromNamespaceAndPath("coolclient", "pawbis_hud"), (graphics, deltaTracker) -> {
-            CoolClient core = CoolClient.get();
-            if (core != null) {
-                core.onFrame();
-                core.onRenderHud(Platform26.RENDERER.frame(graphics), deltaTracker.getGameTimeDeltaPartialTick(true));
+        // 26.3 moved player rendering to AvatarRenderer + render states. Fabric's
+        // layer registration API is the supported replacement for the old PlayerRenderer mixin.
+        LivingEntityRenderLayerRegistrationCallback.EVENT.register((entityType, entityRenderer, helper, context) -> {
+            if (entityRenderer instanceof AvatarRenderer<?> avatarRenderer) {
+                helper.register(new CosmeticsLayer26(avatarRenderer));
             }
         });
+
+        HudElementRegistry.addLast(
+                Identifier.fromNamespaceAndPath("coolclient", "pawbis_hud"),
+                (graphics, deltaTracker) -> {
+                    CoolClient core = CoolClient.get();
+                    if (core != null) {
+                        core.onFrame();
+                        core.onRenderHud(
+                                Platform26.RENDERER.frame(graphics),
+                                deltaTracker.getGameTimeDeltaPartialTick(true)
+                        );
+                    }
+                }
+        );
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             CoolClient core = CoolClient.get();

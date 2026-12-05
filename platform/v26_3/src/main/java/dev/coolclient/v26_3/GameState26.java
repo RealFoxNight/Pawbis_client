@@ -255,7 +255,7 @@ final class GameState26 implements GameState {
         if (player() == null) return Collections.emptyList();
         List<ItemRef> out = new ArrayList<ItemRef>();
         for (ItemStack s : player().getInventory().getNonEquipmentItems()) if (!s.isEmpty()) out.add(ItemRef26.of(s));
-        for (ItemStack s : player().getInventory().offhand) if (!s.isEmpty()) out.add(ItemRef26.of(s));
+        if (!player().getOffhandItem().isEmpty()) out.add(ItemRef26.of(player().getOffhandItem()));
         return out;
     }
 

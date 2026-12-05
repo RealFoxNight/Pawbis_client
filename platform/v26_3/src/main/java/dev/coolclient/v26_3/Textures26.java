@@ -38,7 +38,6 @@ public final class Textures26 implements Textures {
         fill(img, width, height, argb);
         int handle = next++;
         DynamicTexture texture = new DynamicTexture(() -> "pawbisclient_dynamic_" + handle, img);
-        texture.setFilter(linear, false);
         Tex tex = new Tex();
         tex.texture = texture;
         tex.width = width;

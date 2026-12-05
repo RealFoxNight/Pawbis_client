@@ -88,7 +88,7 @@ public final class Platform26 implements Platform {
 
     @Override
     public void showChat(String message) {
-        mc().gui.getChat().addMessage(Component.literal(message));
+        mc().gui.hud.getChat().addMessage(Component.literal(message));
     }
 
     @Override public boolean joinSession(String serverId) { return false; }

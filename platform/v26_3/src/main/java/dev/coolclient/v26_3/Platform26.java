@@ -110,8 +110,8 @@ public final class Platform26 implements Platform {
             return true;
         } catch (java.lang.reflect.InvocationTargetException e) {
             Throwable cause = e.getCause();
-            if (cause instanceof AuthenticationException auth) {
-                Log.warn("Mojang session join failed: " + auth.getMessage());
+            if (cause != null) {
+                Log.warn("Mojang session join failed: " + cause.getMessage());
             } else {
                 Log.warn("Unable to join Mojang session: " + (cause == null ? e.getMessage() : cause.getMessage()));
             }

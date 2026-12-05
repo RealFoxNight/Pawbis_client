@@ -5,7 +5,7 @@ import dev.coolclient.core.CoolClient;
 import dev.coolclient.core.cosmetic.CosmeticContext;
 import dev.coolclient.core.cosmetic.Loadout;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.model.PlayerModel;
+import net.minecraft.client.model.player.PlayerModel;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.renderer.entity.RenderLayerParent;

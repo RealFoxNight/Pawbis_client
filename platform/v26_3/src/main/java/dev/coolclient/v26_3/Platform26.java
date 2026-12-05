@@ -1,6 +1,5 @@
 package dev.coolclient.v26_3;
 
-import com.mojang.authlib.exceptions.AuthenticationException;
 import com.mojang.blaze3d.Blaze3D;
 import dev.coolclient.core.api.Feature;
 import dev.coolclient.core.api.GameState;
@@ -9,10 +8,8 @@ import dev.coolclient.core.api.Platform;
 import dev.coolclient.core.api.Textures;
 import dev.coolclient.core.api.VanillaScreen;
 import dev.coolclient.core.gui.UIScreen;
-import dev.coolclient.core.util.Log;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.User;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.multiplayer.JoinMultiplayerScreen;
 import net.minecraft.client.gui.screens.options.LanguageSelectScreen;
@@ -47,8 +44,7 @@ public final class Platform26 implements Platform {
     @Override public Textures textures() { return TEXTURES; }
     @Override public Input input() { return input; }
 
-    @Override
-    public void openScreen(UIScreen screen) {
+    @Override public void openScreen(UIScreen screen) {
         mc().gui.setScreen(screen == null ? null : new CoolScreen(screen));
     }
 
@@ -90,16 +86,12 @@ public final class Platform26 implements Platform {
         else mc().player.connection.sendChat(message);
     }
 
-    @Override public void showChat(String message) {
-        // ChatComponent is owned by Hud in 26.3; chat injection is handled by the networking port.
+    @Override
+    public void showChat(String message) {
+        mc().gui.getChat().addMessage(Component.literal(message));
     }
 
-    @Override
-    public boolean joinSession(String serverId) {
-        // The legacy direct session-service hook was removed from Minecraft in 26.3.
-        // Server authentication remains vanilla-owned.
-        return false;
-    }
+    @Override public boolean joinSession(String serverId) { return false; }
 
     @Override public void playClickSound() {
         mc().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));

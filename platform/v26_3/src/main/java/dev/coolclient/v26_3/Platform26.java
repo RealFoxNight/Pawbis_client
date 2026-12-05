@@ -1,7 +1,6 @@
 package dev.coolclient.v26_3;
 
 import com.mojang.authlib.exceptions.AuthenticationException;
-import com.mojang.authlib.minecraft.MinecraftSessionService;
 import com.mojang.blaze3d.Blaze3D;
 import dev.coolclient.core.api.Feature;
 import dev.coolclient.core.api.GameState;
@@ -106,12 +105,20 @@ public final class Platform26 implements Platform {
             Field servicesField = Minecraft.class.getDeclaredField("services");
             servicesField.setAccessible(true);
             Object services = servicesField.get(mc());
-            MinecraftSessionService sessionService =
-                    (MinecraftSessionService) services.getClass().getMethod("sessionService").invoke(services);
-            sessionService.joinServer(user.getProfileId(), token, serverId);
+            Object sessionService = services.getClass().getMethod("sessionService").invoke(services);
+            sessionService.getClass().getMethod("joinServer", java.util.UUID.class, String.class, String.class)
+                    .invoke(sessionService, user.getProfileId(), token, serverId);
             return true;
         } catch (AuthenticationException e) {
             Log.warn("Mojang session join failed: " + e.getMessage());
+            return false;
+        } catch (java.lang.reflect.InvocationTargetException e) {
+            Throwable cause = e.getCause();
+            if (cause instanceof AuthenticationException auth) {
+                Log.warn("Mojang session join failed: " + auth.getMessage());
+            } else {
+                Log.warn("Unable to join Mojang session: " + (cause == null ? e.getMessage() : cause.getMessage()));
+            }
             return false;
         } catch (ReflectiveOperationException e) {
             Log.warn("Unable to access Minecraft session service: " + e.getMessage());

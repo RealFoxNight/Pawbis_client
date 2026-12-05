@@ -12,14 +12,6 @@ loom {
         client {
             runDir = "../../run/26.3"
             programArgs "--username", "CoolDev"
-            if (project.hasProperty("selftest")) vmArg "-Dcoolclient.selftest=true"
-            if (project.hasProperty("terrain")) vmArg "-Dcoolclient.selftest.terrain=true"
-            if (project.hasProperty("reel")) {
-                vmArg "-Dcoolclient.selftest.reel=true"
-                def only = project.property("reel").toString()
-                if (only && only != "true") vmArg "-Dcoolclient.selftest.reel.only=" + only
-            }
-            if (project.hasProperty("long")) vmArg "-Dcoolclient.selftest.reel.long=true"
             if (project.hasProperty("window")) {
                 def size = project.property("window").toString().split("x")
                 programArgs "--width", size[0], "--height", size[1]
@@ -31,10 +23,12 @@ loom {
 dependencies {
     minecraft "com.mojang:minecraft:${minecraft_version_26_3}"
     implementation "net.fabricmc:fabric-loader:${loader_version_26_3}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version_26_3}"
 }
 
 sourceSets.main.java.srcDir(file("../../core/src/main/java"))
 sourceSets.main.resources.srcDir(file("../../core/src/main/resources"))
+sourceSets.main.java.exclude("dev/coolclient/v26_3/mixin/**")
 
 processResources {
     inputs.property "version", project.version

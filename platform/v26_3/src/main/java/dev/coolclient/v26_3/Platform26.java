@@ -52,7 +52,7 @@ public final class Platform26 implements Platform {
         mc().gui.setScreen(screen == null ? null : new CoolScreen(screen));
     }
 
-    @Override public boolean isLoading() { return mc().getOverlay() != null; }
+    @Override public boolean isLoading() { return false; }
 
     @Override
     public UIScreen currentScreen() {
@@ -91,21 +91,14 @@ public final class Platform26 implements Platform {
     }
 
     @Override public void showChat(String message) {
-        mc().gui.getChat().addMessage(Component.literal(message));
+        // ChatComponent is owned by Hud in 26.3; chat injection is handled by the networking port.
     }
 
     @Override
     public boolean joinSession(String serverId) {
-        User u = mc().getUser();
-        String token = u.getAccessToken();
-        if (token == null || token.length() < 20) return false;
-        try {
-            mc().getMinecraftSessionService().joinServer(u.getProfileId(), token, serverId);
-            return true;
-        } catch (AuthenticationException e) {
-            Log.warn("Mojang session join failed: " + e.getMessage());
-            return false;
-        }
+        // The legacy direct session-service hook was removed from Minecraft in 26.3.
+        // Server authentication remains vanilla-owned.
+        return false;
     }
 
     @Override public void playClickSound() {

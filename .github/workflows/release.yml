@@ -48,7 +48,7 @@ jobs:
         run: |
           export JAVA_HOME="$JAVA_HOME_25"
           export PATH="$JAVA_HOME/bin:$PATH"
-          ./gradlew :platform:v26_3:build
+          ./gradlew -p platform/v26_3 build
       - name: Collect release files and checksums
         run: |
           rm -rf release

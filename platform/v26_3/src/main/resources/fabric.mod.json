@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "pawbisclient",
+  "version": "${version}",
+  "name": "Pawbis Client",
+  "description": "Open-source PvP client: shader-drawn UI, themes, skyboxes, 60+ legit modules and animated cosmetics.",
+  "authors": ["Pawbis Client Team"],
+  "license": "GPL-3.0-only",
+  "contact": {
+    "homepage": "https://github.com/RealFoxNight/Pawbis_client",
+    "sources": "https://github.com/RealFoxNight/Pawbis_client",
+    "issues": "https://github.com/RealFoxNight/Pawbis_client/issues"
+  },
+  "icon": "assets/pawbisclient/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["dev.coolclient.v26_3.CoolClientMod"]
+  },
+  "mixins": ["coolclient.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "26.3",
+    "java": ">=25"
+  }
+}

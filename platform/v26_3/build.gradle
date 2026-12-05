@@ -1,0 +1,48 @@
+plugins {
+    id "net.fabricmc.fabric-loom" version "${loom_version_26_3}"
+}
+
+base { archivesName = "pawbis-client-26.3" }
+
+loom {
+    runs {
+        client {
+            runDir = "../../run/26.3"
+            programArgs "--username", "CoolDev"
+            if (project.hasProperty("selftest")) vmArg "-Dcoolclient.selftest=true"
+            if (project.hasProperty("terrain")) vmArg "-Dcoolclient.selftest.terrain=true"
+            if (project.hasProperty("reel")) {
+                vmArg "-Dcoolclient.selftest.reel=true"
+                def only = project.property("reel").toString()
+                if (only && only != "true") vmArg "-Dcoolclient.selftest.reel.only=" + only
+            }
+            if (project.hasProperty("long")) vmArg "-Dcoolclient.selftest.reel.long=true"
+            if (project.hasProperty("window")) {
+                def size = project.property("window").toString().split("x")
+                programArgs "--width", size[0], "--height", size[1]
+            }
+        }
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${rootProject.minecraft_version_26_3}"
+    implementation "net.fabricmc:fabric-loader:${rootProject.loader_version_26_3}"
+}
+
+sourceSets.main.java.srcDir(rootProject.coreSrc)
+sourceSets.main.resources.srcDir(rootProject.coreRes)
+
+processResources {
+    inputs.property "version", project.version
+    filesMatching("fabric.mod.json") { expand "version": project.version }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = "UTF-8"
+    options.release = 25
+}
+
+java {
+    toolchain { languageVersion = JavaLanguageVersion.of(25) }
+}

@@ -31,6 +31,14 @@ public final class CoolClientMod implements ClientModInitializer {
 
         CoolClient.init(new Platform26());
 
+        HudElementRegistry.addLast(Identifier.fromNamespaceAndPath("coolclient", "pawbis_hud"), (graphics, deltaTracker) -> {
+            CoolClient core = CoolClient.get();
+            if (core != null) {
+                core.onFrame();
+                core.onRenderHud(Platform26.RENDERER.frame(graphics), deltaTracker.getGameTimeDeltaPartialTick(true));
+            }
+        });
+
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             CoolClient core = CoolClient.get();
             if (core != null) core.onTick();

@@ -1,6 +1,7 @@
 package dev.coolclient.v26_3;
 
 import com.mojang.authlib.exceptions.AuthenticationException;
+import com.mojang.authlib.minecraft.MinecraftSessionService;
 import com.mojang.blaze3d.Blaze3D;
 import dev.coolclient.core.api.Feature;
 import dev.coolclient.core.api.GameState;
@@ -13,6 +14,7 @@ import dev.coolclient.core.util.Log;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.User;
+import net.minecraft.client.gui.screens.ConnectScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.multiplayer.JoinMultiplayerScreen;
 import net.minecraft.client.gui.screens.options.LanguageSelectScreen;
@@ -24,6 +26,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 
 import java.io.File;
+import java.lang.reflect.Field;
 import java.util.EnumSet;
 import java.util.Set;
 
@@ -100,10 +103,18 @@ public final class Platform26 implements Platform {
         String token = user.getAccessToken();
         if (token == null || token.length() < 20) return false;
         try {
-            mc().getMinecraftSessionService().joinServer(user.getProfileId(), token, serverId);
+            Field servicesField = Minecraft.class.getDeclaredField("services");
+            servicesField.setAccessible(true);
+            Object services = servicesField.get(mc());
+            MinecraftSessionService sessionService =
+                    (MinecraftSessionService) services.getClass().getMethod("sessionService").invoke(services);
+            sessionService.joinServer(user.getProfileId(), token, serverId);
             return true;
         } catch (AuthenticationException e) {
             Log.warn("Mojang session join failed: " + e.getMessage());
+            return false;
+        } catch (ReflectiveOperationException e) {
+            Log.warn("Unable to access Minecraft session service: " + e.getMessage());
             return false;
         }
     }
@@ -136,7 +147,7 @@ public final class Platform26 implements Platform {
         net.minecraft.client.multiplayer.ServerData d = lastServer;
         if (d == null) return;
         Screen parent = new JoinMultiplayerScreen(new net.minecraft.client.gui.screens.TitleScreen());
-        net.minecraft.client.multiplayer.ConnectScreen.startConnecting(parent, mc(),
+        ConnectScreen.startConnecting(parent, mc(),
                 net.minecraft.client.multiplayer.resolver.ServerAddress.parseString(d.ip), d, false, null);
     }
 }

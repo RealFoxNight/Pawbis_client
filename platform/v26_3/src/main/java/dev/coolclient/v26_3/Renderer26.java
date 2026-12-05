@@ -152,7 +152,7 @@ public final class Renderer26 implements GuiRenderer {
             if (id != null) {
                 g.blit(RenderPipelines.GUI_TEXTURED, id,
                         (int) minX, (int) minY,
-                        u0, v0,
+                        u0 * textures.width(handle), v0 * textures.height(handle),
                         Math.max(1, (int) (maxX - minX)),
                         Math.max(1, (int) (maxY - minY)),
                         Math.max(1, textures.width(handle)),
